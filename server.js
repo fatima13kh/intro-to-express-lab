@@ -12,6 +12,17 @@ const collectibles = [
   { name: 'autographed picture of a dog', price: 10 },
   { name: 'vintage 1970s yogurt SOLD AS-IS', price: 0.99 }
 ];
+// Sample data array
+  const shoes = [
+      { name: "Birkenstocks", price: 50, type: "sandal" },
+      { name: "Air Jordans", price: 500, type: "sneaker" },
+      { name: "Air Mahomeses", price: 501, type: "sneaker" },
+      { name: "Utility Boots", price: 20, type: "boot" },
+      { name: "Velcro Sandals", price: 15, type: "sandal" },
+      { name: "Jet Boots", price: 1000, type: "boot" },
+      { name: "Fifty-Inch Heels", price: 175, type: "heel" }
+  ];
+
 
 
 // Greetings route with a single message
@@ -53,6 +64,38 @@ app.get('/collectibles/:index', (req, res) => {
 
   res.send(`So, you want the ${item.name}? For ${item.price}, it can be yours!`);
 });
+
+// Using Query Parameters route
+app.get('/hello', (req, res) => {
+
+    const name = req.query.name ;
+    const age = req.query.age ;
+  res.send(`Hello there, ${name}! I hear you are ${age} years old.`);
+});
+
+// Filter Shoes by Query Parameters
+app.get('/shoes', (req, res) => {
+    const filters = req.query;
+
+    let filteredShoes = shoes;
+
+    if (filters.type) {
+        filteredShoes = filteredShoes.filter(shoe => shoe.type === filters.type);
+    }
+
+    if (filters.minPrice) {
+        filteredShoes = filteredShoes.filter(shoe => shoe.price >= filters.minPrice);
+    }
+
+    if (filters.maxPrice) {
+        filteredShoes = filteredShoes.filter(shoe => shoe.price <= filters.maxPrice);
+    }
+
+    res.send(filteredShoes);
+});
+
+
+
 
 // Define a simple route
 app.get('/', (req, res) => {
