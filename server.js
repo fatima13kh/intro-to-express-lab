@@ -74,24 +74,27 @@ app.get('/hello', (req, res) => {
 });
 
 // Filter Shoes by Query Parameters
-app.get('/shoes', (req, res) => {
-    const filters = req.query;
-
-    let filteredShoes = shoes;
-
-    if (filters.type) {
-        filteredShoes = filteredShoes.filter(shoe => shoe.type === filters.type);
+app.get("/shoes", (req, res) => {
+  const queryFilter = req.query;
+  let filteredShoes = shoes;
+  if (queryFilter.type) {
+    filteredShoes = filteredShoes.filter(
+      (shoe) => shoe.type === queryFilter.type
+    );
+  }
+  if (queryFilter["min-price"]) {
+    const minPrice = Number(queryFilter["min-price"]);
+    if (!isNaN(minPrice)) {
+      filteredShoes = filteredShoes.filter((shoe) => shoe.price >= minPrice);
     }
-
-    if (filters.minPrice) {
-        filteredShoes = filteredShoes.filter(shoe => shoe.price >= filters.minPrice);
+  }
+  if (queryFilter["max-price"]) {
+    const maxPrice = Number(queryFilter["max-price"]);
+    if (!isNaN(maxPrice)) {
+      filteredShoes = filteredShoes.filter((shoe) => shoe.price <= maxPrice);
     }
-
-    if (filters.maxPrice) {
-        filteredShoes = filteredShoes.filter(shoe => shoe.price <= filters.maxPrice);
-    }
-
-    res.send(filteredShoes);
+  }
+  res.send(filteredShoes);
 });
 
 
